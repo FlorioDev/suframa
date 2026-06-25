@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor NF-e para SUFRAMA</title>
+    <!-- JSZip CDN para gerar arquivos ZIP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- Link para o arquivo de estilo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ Conversor NF-e SUFRAMA</h1>
+            <p>Converta automaticamente suas notas fiscais para o formato SUFRAMA, aplicando todas as regras fiscais.</p>
+        </header>
+
+        <main>
+            <section class="upload-area" id="uploadArea">
+                <p>Arraste e solte seus arquivos XML aqui ou <span class="highlight">clique para selecionar</span></p>
+                <input type="file" id="fileInput" multiple accept=".xml" style="display: none;">
+                <p class="info">Você pode selecionar vários arquivos de uma vez.</p>
+            </section>
+
+            <section class="config-area">
+                <div class="config-item">
+                    <label for="suframaInput">Inscrição SUFRAMA (ISUF):</label>
+                    <input type="text" id="suframaInput" placeholder="Ex: 210130172" required>
+                </div>
+                <div class="config-item">
+                    <label>
+                        <input type="checkbox" id="excludeICMS" checked disabled>
+                        Excluir ICMS da Base do PIS/COFINS (Regra atual)
+                    </label>
+                </div>
+            </section>
+
+            <section class="actions">
+                <button id="processBtn" class="btn primary" disabled>Processar XML(s)</button>
+                <button id="downloadAllBtn" class="btn success" disabled>Baixar Todos os XMLs (ZIP)</button>
+                <button id="clearBtn" class="btn secondary">Limpar Lista</button>
+            </section>
+
+            <section class="file-list">
+                <h3>Arquivos Carregados</h3>
+                <ul id="fileList"></ul>
+            </section>
+
+            <section class="log-area">
+                <h3>Log de Processamento</h3>
+                <div id="logContainer"></div>
+            </section>
+        </main>
+    </div>
+    <!-- Link para o arquivo de script -->
+    <script src="script.js"></script>
+</body>
+</html>
